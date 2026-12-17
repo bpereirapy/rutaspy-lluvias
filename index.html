@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lluvias extremas y red vial — Región Oriental del Paraguay</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="titulo">
+    <h1 id="titulo">Lluvias extremas y red vial — Región Oriental del Paraguay</h1>
+    <div class="sub" id="periodo">Cargando…</div>
+  </div>
+  <div class="aviso" id="aviso"></div>
+</header>
+
+<div id="controles">
+  <label>Lluvia acumulada en
+    <select id="ventana">
+      <option value="24">24 horas</option>
+      <option value="48">48 horas</option>
+      <option value="72">72 horas</option>
+      <option value="max" selected>la peor de 24/48/72 h</option>
+    </select>
+  </label>
+  <label>Marcar como afectado si supera
+    <select id="umbral">
+      <option value="100" selected>100 años</option>
+      <option value="150">150 años</option>
+      <option value="200">200 años</option>
+    </select>
+  </label>
+  <label>Estimación de lluvia
+    <select id="estimacion">
+      <option value="T" selected>central (corrección media)</option>
+      <option value="T90">alta (corrección P90)</option>
+    </select>
+  </label>
+  <span class="resumen" id="resumen"></span>
+</div>
+
+<main>
+  <div id="mapa"></div>
+  <aside id="panel">
+    <nav class="pestanas">
+      <button data-p="p-cruces" class="activa">Cruces</button>
+      <button data-p="p-rutas">Rutas</button>
+      <button data-p="p-cuencas">Macrocuencas</button>
+      <button data-p="p-leer">Cómo leer</button>
+      <button data-p="p-descargas">Descargas</button>
+    </nav>
+    <section id="p-cruces" class="pagina activa">
+      <p class="nota">Cruces de rutas con cauces (puentes o alcantarillas) donde la lluvia superó el umbral elegido.
+        Ordenados por período de retorno y, a igualdad, por área aportante. Clic en una fila para verlo en el mapa.</p>
+      <div class="tabla" id="t-cruces"></div>
+    </section>
+    <section id="p-rutas" class="pagina">
+      <p class="nota">Kilómetros de cada ruta que pasan por zonas donde la lluvia superó 100, 150 y 200 años
+        (ventana y estimación elegidas arriba).</p>
+      <div class="tabla" id="t-rutas"></div>
+    </section>
+    <section id="p-cuencas" class="pagina">
+      <p class="nota">Lluvia media de cada macrocuenca (máximo del período), lluvia en el píxel más lluvioso y
+        tiempo de concentración (tc). La media de toda la cuenca suaviza los núcleos de tormenta: por eso la
+        afectación se evalúa por píxel.</p>
+      <div class="tabla" id="t-cuencas"></div>
+    </section>
+    <section id="p-leer" class="pagina texto">
+      <h3>Qué muestra el mapa</h3>
+      <p>La lluvia caída desde el inicio del período, estimada por satélite (<b>IMERG Late</b> de la NASA, celdas de
+        ~10 × 10 km), se compara con las lluvias máximas históricas de la estación meteorológica de la DMH que
+        corresponde a cada zona. El resultado es el <b>período de retorno</b>: cada cuántos años, en promedio, se
+        espera una lluvia igual o mayor. Una lluvia de 100 años tiene 1 % de probabilidad de ocurrir en un año.</p>
+      <h3>Cómo se decide «afectado»</h3>
+      <p>Un tramo de ruta o un cruce con un cauce se marca como afectado si la celda de lluvia donde está superó el
+        período de retorno elegido en 24, 48 o 72 horas. No es una inspección de campo: indica dónde la lluvia fue
+        extraordinaria y conviene revisar las obras.</p>
+      <h3>Cómo usarlo</h3>
+      <p>Las macrocuencas (relleno violeta claro) muestran su nombre al pasar el mouse; con un clic se ve su lluvia,
+        su tiempo de concentración y la lluvia del píxel en ese punto. Las rutas nacionales se dibujan gruesas y
+        oscuras, las departamentales finas y grises (capas separadas). Al pasar el mouse sobre una vía
+        se resalta en amarillo toda la ruta, para ver su continuidad; con un clic queda fija y muestra los km afectados. En azul, el cauce principal de las macrocuencas de 500 km² o más
+        (el usado para el tc). Las capas se activan o apagan con el botón de capas del mapa.</p>
+      <h3>Precauciones</h3>
+      <ul>
+        <li><b>Estación de referencia.</b> Cada zona se compara con una estación (polígonos de Thiessen, líneas
+          punteadas). En el límite entre dos zonas el período de retorno puede saltar: por ejemplo, en 48 h la lluvia
+          de 100 años es 236 mm en la zona Villarrica y 374 mm en la zona Concepción.</li>
+        <li><b>El satélite suaviza los picos.</b> IMERG tiende a subestimar la lluvia máxima puntual; en 2026 además
+          subestimó más que lo habitual. La «estimación alta» (corrección P90) muestra ese escenario.</li>
+        <li><b>Lluvia de área vs. lluvia de estación.</b> Se compara lluvia promedio de una celda (o cuenca) con
+          máximos medidos en un punto, sin reducción por área: es una aproximación.</li>
+        <li><b>Días satelitales.</b> El «día» de IMERG va de 21 h a 21 h (hora de Paraguay). Los valores de 150 años
+          se interpolan entre 100 y 200 años.</li>
+        <li><b>Área aportante y tc</b> de cada cruce se derivan de un modelo de elevación de 92 m: en cuencas menores
+          a ~1 km² son aproximados. El tc se informa con Kirpich modificado (DNIT), USACE y la media de ambos.</li>
+      </ul>
+      <h3>Fuentes</h3>
+      <p id="fuentes"></p>
+    </section>
+    <section id="p-descargas" class="pagina">
+      <p class="nota">Resultados completos (CSV con encabezado de fuente y fechas; GeoPackage para QGIS, EPSG:32721).</p>
+      <ul id="l-descargas"></ul>
+    </section>
+  </aside>
+</main>
+<footer id="pie"></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>

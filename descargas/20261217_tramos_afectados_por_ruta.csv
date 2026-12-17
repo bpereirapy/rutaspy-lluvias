@@ -1,0 +1,12 @@
+﻿# Fuente: IMERG Late V07 (GPM_3IMERGDL.07, NASA GES DISC), diario 0,1°, día UTC; días UTC 2026-12-10 a 2026-12-15; corregido CHIRPS/IMERG Late; referencia máximos DMH 1/2/3 días (estación por Thiessen); afectado = celda IMERG 0,1° con T >= umbral en 24/48/72 h; T 999 = >200 años, vacío = <2 años; CRS EPSG:32721
+CODIGO,TIP_DE_RED,rotulo_qgis,km_red_region,km_T100,km_T150,km_T200,T_max,mm_en_Tmax,dur_en_Tmax,fecha_en_Tmax,estaciones_afectado
+PY03,NACIONAL,PY03 | Asunción – Saltos del Guairá,413.25,87.84,63.49,53.22,999.0,287.85,48.0,2026-12-12,Villarrica
+PY08,NACIONAL,PY08 | Coronel Bogado (Intersección PY01 Propuesta) – Bella Vista Norte,595.18,47.55,24.32,24.32,999.0,269.85,48.0,2026-12-12,Villarrica
+D004,DEPARTAMENTAL,D004,93.39,35.81,12.65,12.65,999.0,254.07,48.0,2026-12-12,Villarrica
+D006,DEPARTAMENTAL,D006,70.74,22.63,11.0,1.55,999.0,266.86,48.0,2026-12-12,Villarrica
+PY20,NACIONAL,PY20 | San Patricio (Intersección PY01 Propuesta) – Paso de Patria (Intersección PY04),235.03,17.17,0.0,0.0,140.75,243.05,24.0,2026-12-14,"Encarnación, Pilar"
+D079,DEPARTAMENTAL,D079,38.33,11.43,0.0,0.0,140.75,243.05,24.0,2026-12-14,Pilar
+D033,DEPARTAMENTAL,D033,9.09,9.09,0.0,0.0,136.21,243.08,48.0,2026-12-12,Villarrica
+PY13,NACIONAL,PY13 | Paso Yobai – Intersección PY17 Propuesta (Frontera con Brasil),239.44,8.45,0.0,0.0,115.15,238.96,48.0,2026-12-12,Villarrica
+D034,DEPARTAMENTAL,D034,32.48,2.92,0.0,0.0,116.22,239.19,48.0,2026-12-12,Villarrica
+PY22,NACIONAL,PY22 | San Estanislao (Intersección PY03 Propuesta; Rotonda) – San Lázaro,438.77,1.25,0.0,0.0,136.21,243.08,48.0,2026-12-12,Villarrica

@@ -1,0 +1,65 @@
+{
+ "titulo": "Lluvias extremas y red vial — Región Oriental del Paraguay",
+ "inicio": "2026-12-10",
+ "fin": "2026-12-15",
+ "generado": "2026-12-17 11:59",
+ "producto": "IMERG Late V07 (NASA GPM), diario 0,1°, corregido con factor CHIRPS/IMERG por macrocuenca",
+ "referencia": "Análisis de máximos de 1, 2 y 3 días de 7 estaciones DMH; estación por polígono de Thiessen",
+ "red_vial": "MOPC 2022, rutas nacionales y departamentales",
+ "cauces": "HidroPY 2012",
+ "umbrales": [
+  100,
+  150,
+  200
+ ],
+ "duraciones": [
+  24,
+  48,
+  72
+ ],
+ "aviso": "Análisis técnico experimental elaborado con fines de investigación y apoyo a la gestión vial. No reemplaza las evaluaciones oficiales del MOPC ni los avisos de la Dirección de Meteorología e Hidrología (DMH).",
+ "autor": "Ing. Benito Pereira",
+ "descargas": [
+  {
+   "archivo": "descargas/20261217_acumulados_macrocuencas.csv",
+   "etiqueta": "Lluvia máxima y período de retorno por macrocuenca",
+   "kb": 74
+  },
+  {
+   "archivo": "descargas/20261217_tramos_afectados_por_ruta.csv",
+   "etiqueta": "Tramos afectados por ruta (km por umbral)",
+   "kb": 2
+  },
+  {
+   "archivo": "descargas/20261217_cruces_prioridad.csv",
+   "etiqueta": "Cruces afectados ordenados por prioridad",
+   "kb": 10
+  },
+  {
+   "archivo": "descargas/20261217_cruces_aporte.csv",
+   "etiqueta": "Todos los cruces vía–cauce con área aportante y tc",
+   "kb": 329
+  },
+  {
+   "archivo": "descargas/20261217_tc_macrocuencas.csv",
+   "etiqueta": "Tiempo de concentración por macrocuenca",
+   "kb": 21
+  },
+  {
+   "archivo": "descargas/20261217_afectacion.gpkg.zip",
+   "etiqueta": "GeoPackage: grilla, núcleos, vías y cruces afectados, cuencas",
+   "kb": 564
+  }
+ ],
+ "conteos": {
+  "grilla": 1547,
+  "nucleos": 16,
+  "red_vial": 104,
+  "tramos": 569,
+  "cruces": 1738,
+  "cuencas_cruces": 55,
+  "macrocuencas": 92,
+  "cauces": 38,
+  "thiessen": 6
+ }
+}

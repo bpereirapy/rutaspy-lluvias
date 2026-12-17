@@ -1,0 +1,57 @@
+﻿# Fuente: IMERG Late V07 (GPM_3IMERGDL.07, NASA GES DISC), diario 0,1°, día UTC; período desde 2026-12-10 (días UTC); área aportante D8 sobre MDE merit_srtm_21s 92 m con HidroPY quemado; tc Kirpich mod. DNIT y USACE; T vs máximos DMH 1/2/3 días; T 999 = >200 años; EPSG:32721; prioridad = T máx. (24/48/72 h) de la lluvia media sobre la cuenca propia, luego T con factor P90, luego área aportante
+prioridad,cruce_id,CODIGO,TIP_DE_RED,cauce,macrocuenca,estacion,T_max,dur_Tmax,mm_Tmax,T90_max,area_aporte_km2,tc_kirpich_h,tc_usace_h,tc_media_h,ventana_ref_h,aviso_aporte,estacion_cuenca,mm_24h,T_24h,mm_48h,T_48h,mm_72h,T_72h,T_cuenca_max,T90_cuenca_max,T_en_ventana_ref
+1,X00959,PY03,NACIONAL,Arroyo Yrybu-Cua,Río Jejui Guazu,Villarrica,999.0,48,284.67,999.0,35.11,2.68,3.5,3.09,24.0,,Villarrica,182.5,50.59,285.9,999.0,303.0,999.0,999.0,999.0,50.59
+2,X00691,PY03,NACIONAL,Arroyo Tacuari,Cuenca Arroyo Tapiracuai,Villarrica,136.21,48,243.08,999.0,33.58,4.44,5.51,4.97,24.0,,Villarrica,157.0,15.59,260.1,999.0,278.1,115.63,999.0,999.0,15.59
+3,X00692,PY22,NACIONAL,Arroyo Tacuari,Cuenca Arroyo Tapiracuai,Villarrica,136.21,48,243.08,999.0,33.5,4.36,5.44,4.9,24.0,,Villarrica,157.0,15.59,260.2,999.0,278.1,115.63,999.0,999.0,15.59
+4,X00695,PY08,NACIONAL,Arroyo Guayaibi,Río Jejui Guazu,Villarrica,999.0,48,267.85,999.0,22.25,1.72,2.38,2.05,24.0,,Villarrica,154.3,13.76,252.8,999.0,269.1,91.19,999.0,999.0,13.76
+5,X00957,PY03,NACIONAL,Arroyo Felix Puente,Río Jejui Guazu,Villarrica,999.0,48,287.85,999.0,20.69,2.57,3.46,3.02,24.0,,Villarrica,185.4,56.64,287.8,999.0,303.3,999.0,999.0,999.0,56.64
+6,X00840,PY03,NACIONAL,Arroyo Capiibary,Río Jejui Guazu,Villarrica,999.0,48,273.47,999.0,9.52,1.33,1.9,1.61,24.0,,Villarrica,166.6,24.32,275.7,999.0,293.5,171.21,999.0,999.0,24.32
+7,X00694,PY03,NACIONAL,Arroyo Tavai,Río Jejui Guazu,Villarrica,999.0,48,272.81,999.0,9.22,1.31,1.85,1.58,24.0,,Villarrica,157.9,16.26,267.4,999.0,287.0,145.07,999.0,999.0,16.26
+8,X00960,PY03,NACIONAL,Arroyo Zapatero,Río Jejui Guazu,Villarrica,999.0,48,284.67,999.0,9.02,1.23,1.81,1.52,24.0,,Villarrica,180.6,46.44,284.7,999.0,302.9,999.0,999.0,999.0,46.44
+9,X01090,D004,DEPARTAMENTAL,Arroyo Canguery,Río Jejui Guazu,Villarrica,999.0,48,254.07,999.0,7.63,1.62,2.05,1.83,24.0,,Villarrica,188.4,63.65,254.1,999.0,269.3,91.7,999.0,999.0,63.65
+10,X00682,PY08,NACIONAL,,Cuenca Arroyo Tapiracuai,Villarrica,999.0,48,269.85,999.0,4.25,1.08,1.64,1.36,24.0,,Villarrica,158.3,16.56,256.4,999.0,279.2,118.92,999.0,999.0,16.56
+11,X00837,PY03,NACIONAL,,Río Jejui Guazu,Villarrica,999.0,48,272.81,999.0,3.92,1.01,1.48,1.24,24.0,,Villarrica,158.2,16.48,272.8,999.0,291.3,161.87,999.0,999.0,16.48
+12,X00839,PY03,NACIONAL,Arroyo Capiibary,Río Jejui Guazu,Villarrica,999.0,48,273.47,999.0,0.99,0.65,0.96,0.8,24.0,,Villarrica,163.1,20.68,273.5,999.0,291.2,161.46,999.0,999.0,20.68
+13,X00683,PY08,NACIONAL,,Cuenca Arroyo Tapiracuai,Villarrica,999.0,48,269.85,999.0,0.88,0.62,1.0,0.81,24.0,,Villarrica,154.6,13.95,247.5,163.11,267.7,87.69,163.11,999.0,13.95
+14,X00688,D033,DEPARTAMENTAL,,Cuenca Arroyo Tapiracuai,Villarrica,136.21,48,243.08,999.0,3.47,0.93,1.36,1.14,24.0,,Villarrica,152.2,12.49,243.1,136.33,262.7,76.25,136.33,999.0,12.49
+15,X00686,D033,DEPARTAMENTAL,,Cuenca Arroyo Tapiracuai,Villarrica,136.21,48,243.08,999.0,2.75,0.97,1.42,1.19,24.0,,Villarrica,152.2,12.49,243.1,136.33,262.7,76.25,136.33,999.0,12.49
+16,X00689,D033,DEPARTAMENTAL,Arroyo Tapiracuai,Cuenca Arroyo Tapiracuai,Villarrica,136.21,48,243.08,999.0,0.42,0.31,0.5,0.41,24.0,,Villarrica,152.2,12.49,243.1,136.33,262.7,76.25,136.33,999.0,12.49
+17,X00687,D033,DEPARTAMENTAL,,Cuenca Arroyo Tapiracuai,Villarrica,136.21,48,243.08,999.0,0.15,0.27,0.38,0.32,24.0,,Villarrica,152.2,12.49,243.1,136.33,262.7,76.25,136.33,999.0,12.49
+18,X00564,PY22,NACIONAL,Arroyo Jhu,Cuenca Arroyo Tapiracuai,Asunción,69.27,48,230.01,999.0,55.94,5.8,6.83,6.31,24.0,,Villarrica,139.2,6.76,241.4,127.2,260.8,72.31,127.2,999.0,6.76
+19,X00838,PY03,NACIONAL,Arroyo Capiibary,Río Jejui Guazu,Villarrica,999.0,48,273.47,999.0,774.26,21.46,19.95,20.7,24.0,,Villarrica,138.2,6.44,240.6,123.11,263.3,77.54,123.11,999.0,6.44
+20,X00690,PY03,NACIONAL,Arroyo Tapiracuai,Cuenca Arroyo Tapiracuai,Villarrica,136.21,48,243.08,999.0,515.93,24.65,22.18,23.42,24.0,,Villarrica,144.3,8.62,239.2,116.28,262.1,74.99,116.28,999.0,8.62
+21,X00681,PY08,NACIONAL,Arroyo Moroti,Cuenca Arroyo Tapiracuai,Villarrica,116.22,48,239.19,999.0,9.19,1.2,1.81,1.5,24.0,,Villarrica,146.4,9.53,239.2,116.28,262.5,75.83,116.28,999.0,9.53
+22,X00961,D004,DEPARTAMENTAL,,Río Jejui Guazu,Villarrica,115.22,48,238.97,999.0,3.07,1.01,1.45,1.23,24.0,,Villarrica,167.9,25.82,239.0,115.34,256.1,63.41,115.34,999.0,25.82
+23,X01222,PY13,NACIONAL,Arroyo Moroti,Río Jejui Guazu,Villarrica,115.15,48,238.96,999.0,1.15,0.43,0.7,0.57,24.0,,Villarrica,145.3,9.04,239.0,115.34,253.1,58.31,115.34,999.0,9.04
+24,X01089,PY03,NACIONAL,,Río Jejui Guazu,Villarrica,115.15,48,238.96,999.0,0.96,0.46,0.76,0.61,24.0,,Villarrica,145.3,9.04,239.0,115.34,253.1,58.31,115.34,999.0,9.04
+25,X01221,PY13,NACIONAL,Arroyo Moroti,Río Jejui Guazu,Villarrica,115.15,48,238.96,999.0,0.75,0.43,0.65,0.54,24.0,,Villarrica,145.3,9.04,239.0,115.34,253.1,58.31,115.34,999.0,9.04
+26,X00696,PY08,NACIONAL,Arroyo Almeida,Río Jejui Guazu,Villarrica,110.58,48,237.97,999.0,22.99,2.44,3.2,2.82,24.0,,Villarrica,128.9,4.28,238.8,114.4,260.5,71.71,114.4,999.0,4.28
+27,X01088,D006,DEPARTAMENTAL,Arroyo Caa-y,Río Jejui Guazu,Villarrica,182.26,48,250.22,999.0,99.26,7.98,8.18,8.08,24.0,,Villarrica,140.4,7.16,236.5,104.16,251.3,55.45,104.16,999.0,7.16
+28,X00685,D033,DEPARTAMENTAL,,Cuenca Arroyo Tapiracuai,Villarrica,136.21,48,243.08,999.0,372.07,18.36,17.42,17.89,24.0,,Villarrica,139.1,6.72,232.8,89.63,257.0,65.02,89.63,999.0,6.72
+29,X00684,PY08,NACIONAL,Arroyo Tapiracuai,Cuenca Arroyo Tapiracuai,Villarrica,136.21,48,243.08,999.0,369.51,18.21,17.31,17.76,24.0,,Villarrica,139.0,6.69,232.7,89.27,256.9,64.84,89.27,999.0,6.69
+30,X00680,PY08,NACIONAL,Arroyo Guavira,Río Manduvira,Villarrica,116.22,48,239.19,999.0,1.57,0.57,0.9,0.74,24.0,,Villarrica,137.3,6.17,224.4,63.77,246.2,47.68,63.77,999.0,6.17
+31,X00958,PY03,NACIONAL,Rio Corrientes,Río Jejui Guazu,Villarrica,182.26,48,250.22,999.0,1005.58,21.35,19.41,20.38,24.0,,Villarrica,117.6,2.75,221.2,56.01,240.1,38.75,56.01,999.0,2.75
+32,X00679,D034,DEPARTAMENTAL,Arroyo Guavira,Río Manduvira,Villarrica,15.8,48,189.52,103.51,14.85,2.38,3.26,2.82,24.0,,Villarrica,134.5,5.4,218.7,50.61,240.8,39.69,50.61,999.0,5.4
+33,X00693,PY22,NACIONAL,Arroyo Tapiracuai,Cuenca Arroyo Tapiracuai,Villarrica,28.14,48,204.13,999.0,1.14,0.61,0.94,0.77,24.0,,Villarrica,127.4,4.03,218.2,49.6,240.2,38.88,49.6,999.0,4.03
+34,X00677,PY08,NACIONAL,Arroyo Barrera Pyta,Río Manduvira,Villarrica,16.22,72,214.7,100.84,1.95,0.77,1.21,0.99,24.0,,Villarrica,131.2,4.68,212.7,39.74,235.8,33.48,39.74,999.0,4.68
+35,X00842,D004,DEPARTAMENTAL,Arroyo Moroti,Río Jejui Guazu,Villarrica,33.88,48,208.74,999.0,49.82,3.39,4.3,3.84,24.0,,Villarrica,133.2,5.07,212.0,38.63,232.1,29.53,38.63,999.0,5.07
+36,X00565,PY22,NACIONAL,Arroyo Jhu,Cuenca Arroyo Tapiracuai,Asunción,26.54,72,224.67,999.0,36.45,4.48,5.24,4.86,24.0,,Asunción,117.5,3.72,208.6,37.58,234.0,34.8,37.58,999.0,3.72
+37,X01085,D008,DEPARTAMENTAL,Arroyo Rojas,Río Jejui Guazu,Villarrica,35.5,48,209.9,999.0,48.92,3.88,4.84,4.36,24.0,,Villarrica,107.7,,211.3,37.56,231.8,29.23,37.56,999.0,
+38,X01086,D008,DEPARTAMENTAL,,Río Jejui Guazu,Villarrica,35.5,48,209.9,999.0,48.92,3.88,4.84,4.36,24.0,,Villarrica,107.7,,211.3,37.56,231.8,29.23,37.56,999.0,
+39,X00001,PY04,NACIONAL,,Cuenca Arroyo Yabebyry (aporte Yacyretá),Pilar,35.94,24,191.37,103.92,0.35,0.8,0.81,0.8,24.0,,Pilar,191.4,35.97,196.4,9.26,198.5,5.27,35.97,103.92,35.97
+40,X00000,PY04,NACIONAL,Rio Parana,Cuenca Arroyo Yabebyry (aporte Yacyretá),Pilar,35.94,24,191.37,103.92,10.31,9.77,6.28,8.02,24.0,río con cuenca fuera de la Región Oriental: área parcial,Pilar,191.4,35.97,196.4,9.26,198.5,5.27,35.97,103.92,35.97
+41,X01084,D008,DEPARTAMENTAL,Arroyo Rojas,Río Jejui Guazu,Villarrica,35.5,48,209.9,999.0,2.5,1.23,1.63,1.43,24.0,,Villarrica,106.9,,209.9,35.5,229.6,27.12,35.5,999.0,
+42,X01082,D008,DEPARTAMENTAL,,Río Jejui Guazu,Villarrica,35.5,48,209.9,999.0,0.15,0.31,0.49,0.4,24.0,,Villarrica,106.9,,209.9,35.5,229.6,27.12,35.5,999.0,
+43,X00956,D008,DEPARTAMENTAL,Arroyo Rojas,Río Jejui Guazu,Villarrica,35.5,48,209.9,999.0,0.08,0.17,0.28,0.22,24.0,,Villarrica,106.9,,209.9,35.5,229.6,27.12,35.5,999.0,
+44,X01087,D006,DEPARTAMENTAL,Rio Corrientes,Río Jejui Guazu,Villarrica,182.26,48,250.22,999.0,656.12,17.95,16.79,17.37,24.0,,Villarrica,103.6,,203.9,27.87,223.4,21.92,27.87,180.57,
+45,X01219,PY13,NACIONAL,Arroyo Gasory,Río Jejui Guazu,Villarrica,24.7,48,200.89,155.3,0.83,0.4,0.61,0.5,24.0,,Villarrica,103.7,,200.6,24.42,218.2,18.31,24.42,153.26,
+46,X00675,PY08,NACIONAL,Arroyo Pindo,Río Manduvira,Villarrica,16.22,72,214.7,100.84,35.6,3.04,4.05,3.54,24.0,,Villarrica,121.6,3.21,195.9,20.3,220.8,20.04,20.3,143.33,3.21
+47,X00676,PY08,NACIONAL,Arroyo Panety,Río Manduvira,Villarrica,16.22,72,214.7,100.84,4.01,1.28,1.91,1.59,24.0,,Villarrica,121.0,3.14,193.1,18.18,218.3,18.38,18.38,124.19,3.14
+48,X00678,D034,DEPARTAMENTAL,,Río Manduvira,Villarrica,15.8,48,189.52,103.51,15.84,2.57,3.05,2.81,24.0,,Villarrica,121.5,3.2,192.5,17.76,215.2,16.51,17.76,120.53,3.2
+49,X00834,PY08,NACIONAL,Arroyo Guazu Reta,Río Manduvira,Villarrica,16.22,72,214.7,100.84,65.49,3.93,4.96,4.44,24.0,,Villarrica,114.3,2.41,190.8,16.61,215.7,16.8,16.8,110.23,2.41
+50,X00835,PY08,NACIONAL,Arroyo Guazu Reta,Río Manduvira,Villarrica,16.22,72,214.7,100.84,4.18,1.06,1.6,1.33,24.0,,Villarrica,118.9,2.89,189.0,15.47,214.7,16.23,16.23,100.84,2.89
+51,X00836,PY08,NACIONAL,,Río Manduvira,Villarrica,16.22,72,214.7,100.84,3.21,0.98,1.5,1.24,24.0,,Villarrica,118.9,2.89,189.0,15.47,214.7,16.23,16.23,100.84,2.89
+52,X01083,D008,DEPARTAMENTAL,Arroyo Corrientes-mi,Río Jejui Guazu,Villarrica,20.17,48,195.74,120.08,167.64,8.01,8.84,8.43,24.0,,Villarrica,98.8,,185.8,13.64,207.1,12.48,13.64,73.29,
+53,X01215,PY13,NACIONAL,Rio Corrientes,Río Jejui Guazu,Villarrica,20.17,48,195.74,120.08,50.98,5.34,5.71,5.53,24.0,,Villarrica,99.4,,181.1,11.34,199.8,9.7,11.34,57.97,
+54,X00841,D004,DEPARTAMENTAL,,Río Jejui Guazu,Villarrica,33.88,48,208.74,999.0,1.55,0.99,1.35,1.17,24.0,,Concepción,127.1,2.9,208.0,7.86,229.4,8.32,8.32,20.05,2.9
+55,X01214,PY13,NACIONAL,,Río Jejui Guazu,Villarrica,20.17,48,195.74,120.08,11.97,2.21,2.69,2.45,24.0,,Villarrica,89.7,,163.0,5.31,184.5,5.74,5.74,24.18,
