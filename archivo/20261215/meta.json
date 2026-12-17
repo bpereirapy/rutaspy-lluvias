@@ -2,7 +2,7 @@
  "titulo": "Lluvias extremas y red vial — Región Oriental del Paraguay",
  "inicio": "2026-12-10",
  "fin": "2026-12-15",
- "generado": "2026-12-17 11:59",
+ "generado": "2026-12-17 12:19",
  "producto": "IMERG Late V07 (NASA GPM), diario 0,1°, corregido con factor CHIRPS/IMERG por macrocuenca",
  "referencia": "Análisis de máximos de 1, 2 y 3 días de 7 estaciones DMH; estación por polígono de Thiessen",
  "red_vial": "MOPC 2022, rutas nacionales y departamentales",

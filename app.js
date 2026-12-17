@@ -79,17 +79,17 @@ function iniciarMapa() {
   // macrocuencas: relleno claro (debajo de la grilla, recibe el mouse) + borde (encima de la grilla, sin eventos)
   capas.macroBorde = L.geoJSON(D.macrocuencas, {style: {color: MC_BORDE, weight: 1.4, opacity: 0.9, fill: false}, interactive: false});
   capas.macroBorde.eachLayer(l => { indiceBorde[l.feature.properties.mc_id] = l; });
-  capas.macro = L.geoJSON(D.macrocuencas, {style: {stroke: false, fillColor: MC_FONDO, fillOpacity: 0.55},
+  capas.macro = L.geoJSON(D.macrocuencas, {style: {stroke: false, fillColor: MC_FONDO, fillOpacity: 0.55}, bubblingMouseEvents: false,
     onEachFeature: (f, l) => {
       const p = f.properties;
       l.bindTooltip(`<b>${esc(p.nombre)}</b><br><span class="nota">${fmt(p.area_km2)} km² · zona ${esc(p.estacion)}</span>`,
         {sticky: true, direction: "top", offset: [0, -8], className: "tip-mc"});
       l.on("mouseover", () => indiceBorde[p.mc_id].setStyle({weight: 3.2, opacity: 1}));
       l.on("mouseout", () => capas.macroBorde.resetStyle(indiceBorde[p.mc_id]));
-      l.on("click", e => abrirMacro(l, e.latlng));
+      l.on("click", e => { resaltar(null, true); abrirMacro(l, e.latlng); });
     }});
   capas.grilla = L.geoJSON(D.grilla, {style: estiloGrilla, interactive: false});
-  capas.cauces = L.geoJSON(D.cauces, {style: f => ({color: CAUCE, opacity: 0.9, lineCap: "round",
+  capas.cauces = L.geoJSON(D.cauces, {bubblingMouseEvents: false, style: f => ({color: CAUCE, opacity: 0.9, lineCap: "round",
       weight: f.properties.area_km2 >= 5000 ? 3.2 : (f.properties.area_km2 >= 1500 ? 2.4 : 1.6)}),
     onEachFeature: (f, l) => l.bindTooltip(`Cauce principal: <b>${esc(f.properties.nombre)}</b> · ${fmt(f.properties.L_km)} km`, {sticky: true})});
   capas.thiessen = L.geoJSON(D.thiessen, {style: {color: "#2b4c7e", weight: 1.6, dashArray: "6 5", fill: false},
@@ -98,7 +98,7 @@ function iniciarMapa() {
     const c = L.geoJSON(f).getBounds().getCenter();
     return L.marker(c, {interactive: false, icon: L.divIcon({className: "etq-est", html: `zona ${esc(f.properties.Name)}`, iconSize: null})});
   }));
-  capas.nucleos = L.geoJSON(D.nucleos, {style: estiloNucleo, filter: () => true,
+  capas.nucleos = L.geoJSON(D.nucleos, {style: estiloNucleo, bubblingMouseEvents: false,
     onEachFeature: (f, l) => l.bindTooltip(() => tipNucleo(f.properties), {sticky: true})});
   // red vial: una capa por tipo; tocar una vía (o un tramo afectado) resalta toda la ruta en amarillo
   const capaRed = tipo => L.geoJSON(D.red_vial, {filter: f => (f.properties.TIP_DE_RED === "NACIONAL") === (tipo === "NACIONAL"),
@@ -112,23 +112,30 @@ function iniciarMapa() {
   capas.redDep = capaRed("DEPARTAMENTAL");
   capas.resalte = L.geoJSON(null, {style: {color: "#ffd800", weight: 11, opacity: 0.8, lineCap: "round", lineJoin: "round"},
     interactive: false});
-  mapa.on("click", () => resaltar(null, true));
+  // clic en el mapa: quita el resaltado de ruta y, si el relleno de macrocuencas está apagado, muestra el píxel
+  mapa.on("click", e => {
+    resaltar(null, true);
+    if (mapa.hasLayer(capas.macro) || !mapa.hasLayer(capas.grilla)) return;
+    let px = null;
+    capas.grilla.eachLayer(c => { if (!px && c.getBounds().contains(e.latlng)) px = c.feature.properties; });
+    if (px) L.popup({maxWidth: 380}).setLatLng(e.latlng).setContent(popGrilla(px)).openOn(mapa);
+  });
   capas.tramos = L.geoJSON(D.tramos, {style: estiloTramo, onEachFeature: (f, l) => {
     l.bindPopup(() => popTramo(f.properties));
     l.on("mouseover", () => resaltar(f.properties.CODIGO));
     l.on("mouseout", () => resaltar(fijada));
     l.on("click", e => { L.DomEvent.stopPropagation(e); fijada = f.properties.CODIGO; resaltar(fijada); l.openPopup(e.latlng); });
   }});
-  capas.cuencas = L.geoJSON(D.cuencas_cruces, {style: estiloCuenca, onEachFeature: (f, l) => l.bindPopup(() => popCuenca(f.properties))});
-  capas.cruces = L.geoJSON(D.cruces, {pointToLayer: (f, ll) => L.circleMarker(ll, estiloCruce(f)),
+  capas.cuencas = L.geoJSON(D.cuencas_cruces, {style: estiloCuenca, bubblingMouseEvents: false, onEachFeature: (f, l) => l.bindPopup(() => popCuenca(f.properties))});
+  capas.cruces = L.geoJSON(D.cruces, {pointToLayer: (f, ll) => L.circleMarker(ll, {...estiloCruce(f), bubblingMouseEvents: false}),
     onEachFeature: (f, l) => l.bindPopup(() => popCruce(f.properties))});
   capas.cruces.eachLayer(l => { indiceCruce[l.feature.properties.cruce_id] = l; });
   capas.cuencas.eachLayer(l => { indiceCuenca[l.feature.properties.cruce_id] = l.feature.properties; });
 
-  // orden de dibujo (abajo → arriba)
-  [capas.macro, capas.grilla, capas.macroBorde, capas.thiessen, capas.etqThiessen, capas.cauces, capas.resalte,
-   capas.redDep, capas.redNac, capas.nucleos, capas.tramos, capas.cruces].forEach(c => c.addTo(mapa));
-  mapa.on("overlayadd", reordenar);
+  // capas visibles al abrir (el resto se activa desde el control de capas); orden de dibujo abajo → arriba
+  [capas.grilla, capas.etqThiessen, capas.resalte, capas.redNac, capas.nucleos, capas.tramos].forEach(c => c.addTo(mapa));
+  mapa.on("overlayadd", () => { reordenar(); rellenarLeyenda(); });
+  mapa.on("overlayremove", rellenarLeyenda);
   L.control.layers({"Mapa (OpenStreetMap)": osm, "Imagen satelital": sat}, {
     "Período de retorno por píxel": capas.grilla,
     "Núcleos de tormenta": capas.nucleos,
@@ -145,6 +152,7 @@ function iniciarMapa() {
   }, {collapsed: true}).addTo(mapa);
   L.control.scale({imperial: false}).addTo(mapa);
   leyenda().addTo(mapa);
+  rellenarLeyenda();
   mapa.fitBounds(capas.macro.getBounds(), {padding: [10, 10]});
 }
 const indiceCruce = {};
@@ -189,6 +197,7 @@ function popRuta(cod) {
 }
 /* al reactivar una capa se re-apila todo para que vías y cruces queden siempre encima */
 function reordenar() {
+  if (mapa.hasLayer(capas.macro)) capas.macro.bringToBack();     // el relleno siempre al fondo
   for (const k of ["grilla", "macroBorde", "thiessen", "cauces", "resalte", "redDep", "redNac", "nucleos", "tramos", "cuencas", "cruces"])
     if (mapa.hasLayer(capas[k])) capas[k].bringToFront();
   capas.cruces.eachLayer(l => { if (crAfectado(l.feature.properties)) l.bringToFront(); });
@@ -279,28 +288,44 @@ function tipNucleo(p) {
   return `Núcleo ${p.duracion_h} h ≥ ${p.umbral_T} años · ${fmt(p.area_km2)} km² · máx. ${fmt(p.mm_max)} mm (${fechaCorta(p.fecha_fin)})`;
 }
 
+let divLeyenda = null;
 function leyenda() {
   const c = L.control({position: "bottomleft"});
   c.onAdd = () => {
-    const d = L.DomUtil.create("div", "leyenda");
-    d.innerHTML = "<b>Período de retorno de la lluvia</b> (años)<br>" +
-      ETQ.map((e, i) => `<i style="background:${COL[i]}"></i>${e}`).join("<br>") +
-      "<br><b>Vías afectadas</b><br>" +
-      [100, 150, 200].map(u => `<span class="linea" style="border-top:4px solid ${COL_VIA[u]}"></span>≥ ${u} años`).join("<br>") +
-      `<br><span class="nota">nacional (grueso) · departamental (fino)</span>` +
-      `<br><b>Referencia</b>` +
-      `<br><span class="linea" style="border-top:${VIA.NACIONAL.weight}px solid ${VIA.NACIONAL.color}"></span>ruta nacional` +
-      `<br><span class="linea" style="border-top:${VIA.DEPARTAMENTAL.weight}px solid ${VIA.DEPARTAMENTAL.color}"></span>ruta departamental` +
-      `<br><span class="linea" style="border-top:6px solid #ffd800"></span>ruta resaltada (pasar el mouse / clic)` +
-      `<br><span class="linea" style="border-top:3px solid ${CAUCE}"></span>cauce principal` +
-      `<br><i style="background:${MC_FONDO};border:1.5px solid ${MC_BORDE}"></i>macrocuenca` +
-      `<br><span class="linea" style="border-top:2px dashed #000"></span>núcleo de tormenta` +
-      `<br><span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#000;margin:0 8px 0 3px"></span>cruce afectado` +
-      `<br><span class="linea" style="border-top:2px dashed #2b4c7e"></span>zona de estación`;
-    L.DomEvent.disableScrollPropagation(d);
-    return d;
+    divLeyenda = L.DomUtil.create("div", "leyenda");
+    L.DomEvent.disableScrollPropagation(divLeyenda);
+    L.DomEvent.disableClickPropagation(divLeyenda);
+    return divLeyenda;
   };
   return c;
+}
+/* la leyenda muestra solo lo que está activo en el mapa */
+function rellenarLeyenda() {
+  if (!divLeyenda) return;
+  const on = k => mapa.hasLayer(capas[k]);
+  const lin = (estilo, txt) => `<span class="linea" style="${estilo}"></span>${txt}`;
+  const sec = [];
+  if (on("grilla") || on("cuencas"))
+    sec.push("<b>Período de retorno de la lluvia</b> (años)<br>" +
+      ETQ.map((e, i) => `<i style="background:${COL[i]}"></i>${e}`).join("<br>"));
+  if (on("tramos"))
+    sec.push("<b>Vías afectadas</b><br>" +
+      [100, 150, 200].map(u => lin(`border-top:4px solid ${COL_VIA[u]}`, `≥ ${u} años`)).join("<br>") +
+      `<br><span class="nota">nacional (grueso) · departamental (fino)</span>`);
+  const ref = [];
+  if (on("redNac")) ref.push(lin(`border-top:${VIA.NACIONAL.weight}px solid ${VIA.NACIONAL.color}`, "ruta nacional"));
+  if (on("redDep")) ref.push(lin(`border-top:${VIA.DEPARTAMENTAL.weight}px solid ${VIA.DEPARTAMENTAL.color}`, "ruta departamental"));
+  if (on("redNac") || on("redDep") || on("tramos")) ref.push(lin("border-top:6px solid #ffd800", "ruta resaltada (mouse / clic)"));
+  if (on("nucleos")) ref.push(lin("border-top:2px dashed #000", "núcleo de tormenta"));
+  if (on("cruces")) ref.push(`<span class="punto" style="background:#000"></span>cruce afectado`,
+                             `<span class="punto chico" style="background:#555"></span>cruce no afectado`);
+  if (on("cuencas")) ref.push(`<i style="background:#fdae61;border-color:#222"></i>cuenca propia de cruce (color = T)`);
+  if (on("cauces")) ref.push(lin(`border-top:3px solid ${CAUCE}`, "cauce principal"));
+  if (on("macro") || on("macroBorde")) ref.push(`<i style="background:${on("macro") ? MC_FONDO : "transparent"};border:1.5px solid ${MC_BORDE}"></i>macrocuenca`);
+  if (on("thiessen")) ref.push(lin("border-top:2px dashed #2b4c7e", "zona de estación"));
+  if (ref.length) sec.push("<b>Referencia</b><br>" + ref.join("<br>"));
+  divLeyenda.innerHTML = sec.join("<div class=\"sep\"></div>");
+  divLeyenda.style.display = sec.length ? "" : "none";
 }
 
 /* ---------- tablas ---------- */
@@ -343,7 +368,12 @@ function tablaCruces() {
     {h: "T cuenca", v: r => r.Tcu, f: r => chip(r.Tcu), t: "Período de retorno de la lluvia media sobre la cuenca del cruce"},
     {h: "tc h", v: r => r.tc_media_h, f: r => fmt(r.tc_media_h, 1), num: true, t: "tc medio (Kirpich mod. y USACE)"},
     {h: "Zona", v: r => r.estacion},
-  ], filas, r => { const l = indiceCruce[r.cruce_id]; if (l) { mapa.setView(l.getLatLng(), 13); l.openPopup(); } });
+  ], filas, r => {
+    const l = indiceCruce[r.cruce_id];
+    if (!l) return;
+    if (!mapa.hasLayer(capas.cruces)) capas.cruces.addTo(mapa);
+    mapa.setView(l.getLatLng(), 13); l.openPopup();
+  });
   return filas.length;
 }
 

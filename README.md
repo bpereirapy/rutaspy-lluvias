@@ -9,7 +9,7 @@ de retorno. Incluye área aportante y tiempo de concentración (Kirpich modifica
 
 **Aviso:** Análisis técnico experimental elaborado con fines de investigación y apoyo a la gestión vial. No reemplaza las evaluaciones oficiales del MOPC ni los avisos de la Dirección de Meteorología e Hidrología (DMH).
 
-Último análisis: lluvia del 2026-12-10 al 2026-12-15 (generado 2026-12-17 11:59).
+Último análisis: lluvia del 2026-12-10 al 2026-12-15 (generado 2026-12-17 12:19).
 Análisis anteriores (CSV): carpeta `archivo/`.
 
 Autor: Ing. Benito Pereira.
